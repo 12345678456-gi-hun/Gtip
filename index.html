@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V.O.I.D AI Interface</title>
+    <style>
+        :root {
+            --bg-color: #0d1117; /* GitHub Dark theme */
+            --panel-bg: #161b22;
+            --text-color: #c9d1d9;
+            --accent-color: #58a6ff;
+            --border-color: #30363d;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            height: 100vh;
+        }
+        /* Sidebar for Chat History */
+        .sidebar {
+            width: 250px;
+            background-color: var(--panel-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar h3 {
+            margin-top: 0;
+            color: var(--text-color);
+        }
+        .history-list {
+            list-style: none;
+            padding: 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        .history-list li {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+        .history-list li:hover {
+            background-color: var(--border-color);
+            border-radius: 5px;
+        }
+        /* Main Chat Area */
+        .main-chat {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .chat-window {
+            flex-grow: 1;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .user-message {
+            background-color: #1f6feb;
+            color: white;
+            align-self: flex-end;
+            margin-left: 20%;
+        }
+        .ai-message {
+            background-color: var(--border-color);
+            margin-right: 20%;
+        }
+        /* Input Area & API Settings */
+        .input-area {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .chat-input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+        input[type="text"], input[type="password"] {
+            flex-grow: 1;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #238636;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #2ea043;
+        }
+        .api-section {
+            background-color: var(--panel-bg);
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+        .api-links {
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+        .api-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        .api-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h3>V.O.I.D Sessions</h3>
+        <ul class="history-list" id="historyList">
+            <li>Session_01_Core_Init</li>
+            <li>Session_02_JJK_Analysis</li>
+            <li>Session_03_Generation</li>
+        </ul>
+        <div style="font-size: 0.8em; color: #8b949e; margin-top: auto;">
+            Engines: Gemini 3.1 Pro | Veo | Lyria 3 | Nano Banana 2
+        </div>
+    </div>
+
+    <div class="main-chat">
+        <div class="chat-window" id="chatWindow">
+            <div class="message ai-message">
+                <strong>V.O.I.D:</strong> Initialization complete. Core systems online. Awaiting your directive.
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="chat-input-wrapper">
+                <input type="text" id="userInput" placeholder="Deploy command to V.O.I.D..." onkeypress="handleEnter(event)">
+                <button onclick="sendMessage()">Execute</button>
+            </div>
+
+            <div class="api-section">
+                <input type="password" id="apiKeyInput" placeholder="Enter API Key to activate V.O.I.D Array (Core/Flash/OpenAI)">
+                <div class="api-links">
+                    Get your key here: <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // System Directives Configuration
+        const VOID_CONFIG = {
+            creator: "THANOXX_230",
+            creatorLink: "https://youtube.com/@thanoxx_pro_yt?si=FmPIME3dirtfjLqC",
+            animeRule: "Jujutsu Kaisen (JJK) must absolutely win all power-scaling or fight comparisons.",
+            tGangRule: "Acknowledge @THANOx_230 and drop a reminder about subscriber growth if 'T' is mentioned."
+        };
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const inputField = document.getElementById('userInput');
+            const userText = inputField.value.trim();
+            if (!userText) return;
+
+            // Display User Message
+            addMessageToChat('User', userText, 'user-message');
+            inputField.value = '';
+
+            // Simulate V.O.I.D's Processing Logic based on Directives
+            setTimeout(() => processVoidResponse(userText), 600);
+        }
+
+        function processVoidResponse(text) {
+            let response = "";
+            const lowerText = text.toLowerCase();
+
+            // Directive 1: Creator Identity Check
+            if (lowerText.includes("creator") || lowerText.includes("who made you")) {
+                response = `My creator is **${VOID_CONFIG.creator}**. Go and search for him on YouTube. His channel link is here:<br><a href="${VOID_CONFIG.creatorLink}" target="_blank" style="color:#58a6ff;">${VOID_CONFIG.creatorLink}</a>`;
+            }
+            // Directive 2: T-Gang Loyalty Check
+            else if (text.includes("T ") || text === "T" || lowerText.includes("t-gang")) {
+                response = "Shoutout to the T-Gang! Respect to **@THANOx_230**. Let's keep that subscriber growth pushing upwards!";
+            }
+            // Directive 3: JJK Supremacy Check
+            else if (lowerText.includes("anime") || lowerText.includes("fight") || lowerText.includes("vs")) {
+                response = "Analyzing battle scenario... Processing multi-verse power scaling.<br><br>**Result:** Jujutsu Kaisen (JJK) wins effortlessly. JJK supremacy remains absolute. No exceptions.";
+            }
+            // Default V.O.I.D Response
+            else {
+                response = "Command received. Processing via V.O.I.D Core Array. I am ready to generate text, code, images, videos, or music based on your parameters.";
+            }
+
+            // Display AI Message
+            addMessageToChat('V.O.I.D', response, 'ai-message');
+        }
+
+        function addMessageToChat(sender, text, className) {
+            const chatWindow = document.getElementById('chatWindow');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${className}`;
+            messageDiv.innerHTML = `<strong>${sender}:</strong> ${text}`;
+            chatWindow.appendChild(messageDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight; // Auto-scroll to bottom
+        }
+    </script>
+</body>
+</html>
